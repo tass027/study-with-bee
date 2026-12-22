@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.Calendar;
+import java.util.Locale;
 
 public class StudyTimerActivity extends AppCompatActivity {
 
@@ -134,7 +135,7 @@ public class StudyTimerActivity extends AppCompatActivity {
     private void updateTimerText() {
         int minutes = (int) (timeLeftInMillis / 1000) / 60;
         int seconds = (int) (timeLeftInMillis / 1000) % 60;
-        tvTimer.setText(String.format("%02d:%02d", minutes, seconds));
+        tvTimer.setText(String.format(Locale.US, "%02d:%02d", minutes, seconds));
     }
 
     private void updateSessionSummary() {
@@ -148,24 +149,37 @@ public class StudyTimerActivity extends AppCompatActivity {
     }
 
     private void saveToPersistentStorage() {
-        // Save current session data
+        // sessionCount and totalMinutes are already running totals: store them, don't add them again
         prefs.edit()
                 .putInt("session_count", sessionCount)
                 .putInt("total_minutes", totalMinutes)
+                .putInt("total_sessions", sessionCount)
+                .putInt("total_study_time", totalMinutes)
                 .apply();
+    }
 
-        // Save to global statistics
-        int totalSessions = prefs.getInt("total_sessions", 0);
-        int totalStudyTime = prefs.getInt("total_study_time", 0);
-
+    /** Counts a day once, the first time a session is completed on that day. */
+    private void countStudyDay() {
+        long weekStart = getWeekStart();
+        boolean sameWeek = prefs.getLong("study_week_start", 0) == weekStart;
+        int daysThisWeek = sameWeek ? prefs.getInt("days_studied_this_week", 0) : 0;
         prefs.edit()
-                .putInt("total_sessions", totalSessions + sessionCount)
-                .putInt("total_study_time", totalStudyTime + totalMinutes)
+                .putInt("total_study_days", prefs.getInt("total_study_days", 0) + 1)
+                .putLong("study_week_start", weekStart)
+                .putInt("days_studied_this_week", daysThisWeek + 1)
                 .apply();
+    }
 
-        // Update total study days
-        int totalDays = prefs.getInt("total_study_days", 0);
-        prefs.edit().putInt("total_study_days", totalDays + 1).apply();
+    /** Monday of the current week, at midnight. */
+    static long getWeekStart() {
+        Calendar calendar = Calendar.getInstance();
+        int daysSinceMonday = (calendar.get(Calendar.DAY_OF_WEEK) + 5) % 7;
+        calendar.add(Calendar.DAY_OF_MONTH, -daysSinceMonday);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTimeInMillis();
     }
 
     private void updateStreak() {
@@ -174,6 +188,7 @@ public class StudyTimerActivity extends AppCompatActivity {
 
         if (lastDate == 0) {
             // First time studying
+            countStudyDay();
             prefs.edit()
                     .putInt("current_streak", 1)
                     .putInt("max_streak", 1)
@@ -182,14 +197,18 @@ public class StudyTimerActivity extends AppCompatActivity {
             return;
         }
 
-        long daysDiff = (today - lastDate) / (1000 * 60 * 60 * 24);
+        // Rounded: a day lasts 23 or 25 hours when the clocks change
+        long daysDiff = Math.round((today - lastDate) / (double) (1000 * 60 * 60 * 24));
         int currentStreak = prefs.getInt("current_streak", 0);
         int maxStreak = prefs.getInt("max_streak", 0);
 
         if (daysDiff == 0) {
             // Same day, don't change streak
             return;
-        } else if (daysDiff == 1) {
+        }
+
+        countStudyDay();
+        if (daysDiff == 1) {
             // Consecutive day, increment streak
             currentStreak++;
             maxStreak = Math.max(maxStreak, currentStreak);
@@ -236,7 +255,7 @@ public class StudyTimerActivity extends AppCompatActivity {
 
         if (lastStudyDate == 0) return 0;
 
-        long daysDifference = (today - lastStudyDate) / (1000 * 60 * 60 * 24);
+        long daysDifference = Math.round((today - lastStudyDate) / (double) (1000 * 60 * 60 * 24));
 
         if (daysDifference <= 1) {
             return prefs.getInt("current_streak", 0);

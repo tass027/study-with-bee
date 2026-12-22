@@ -125,7 +125,8 @@ public class AchievementsActivity extends AppCompatActivity {
     }
 
     private void updateGoalsDisplay(int weeklyGoal, int dailyGoal, int completedSessions) {
-        int daysThisWeek = prefs.getInt("days_studied_this_week", 0);
+        boolean sameWeek = prefs.getLong("study_week_start", 0) == StudyTimerActivity.getWeekStart();
+        int daysThisWeek = sameWeek ? prefs.getInt("days_studied_this_week", 0) : 0;
         tvWeeklyGoal.setText("Weekly: " + daysThisWeek + "/" + weeklyGoal + " days");
         tvDailyGoal.setText("Daily: " + dailyGoal + " min");
     }
@@ -317,8 +318,8 @@ public class AchievementsActivity extends AppCompatActivity {
                 }
 
                 String priority = task.getPriority();
-                if (priority.equals("High")) highPriorityTasks++;
-                else if (priority.equals("Medium")) mediumPriorityTasks++;
+                if ("high".equalsIgnoreCase(priority)) highPriorityTasks++;
+                else if ("medium".equalsIgnoreCase(priority)) mediumPriorityTasks++;
                 else lowPriorityTasks++;
             }
         }

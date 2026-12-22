@@ -338,7 +338,7 @@ public class LectureNotesActivity extends AppCompatActivity {
     private void startVoiceToText() {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag());
         intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "🎤 Speak now to transcribe...");
 
         try {
@@ -387,8 +387,7 @@ public class LectureNotesActivity extends AppCompatActivity {
         super.onPause();
         saveNotes();
         if (mediaPlayer != null && isPlaying) {
-            mediaPlayer.pause();
-            isPlaying = false;
+            pausePlaying(); // also puts the buttons back in the right state
         }
     }
 

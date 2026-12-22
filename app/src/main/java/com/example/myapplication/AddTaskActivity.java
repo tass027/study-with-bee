@@ -4,7 +4,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -71,9 +70,9 @@ public class AddTaskActivity extends AppCompatActivity {
 
         String priority = getIntent().getStringExtra("PRIORITY");
         if (priority != null) {
-            switch (priority) {
-                case "High": radioPriority.check(R.id.priorityHigh); break;
-                case "Medium": radioPriority.check(R.id.priorityMedium); break;
+            switch (priority.toLowerCase(Locale.ROOT)) {
+                case "high": radioPriority.check(R.id.priorityHigh); break;
+                case "medium": radioPriority.check(R.id.priorityMedium); break;
                 default: radioPriority.check(R.id.priorityLow); break;
             }
         }
@@ -114,8 +113,8 @@ public class AddTaskActivity extends AppCompatActivity {
             }
 
             int selectedId = radioPriority.getCheckedRadioButtonId();
-            RadioButton selectedPriority = findViewById(selectedId);
-            String priority = selectedPriority.getText().toString();
+            String priority = selectedId == R.id.priorityHigh ? "High"
+                    : selectedId == R.id.priorityMedium ? "Medium" : "Low";
 
             String dueDate = tvDueDate.getText().toString().contains("Due Date:")
                     ? tvDueDate.getText().toString().replace("Due Date: ", "")

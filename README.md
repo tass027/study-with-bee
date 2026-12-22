@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Android-7c3aed?style=flat-square&logo=android&logoColor=white)
 ![Language](https://img.shields.io/badge/Language-Java-a855f7?style=flat-square&logo=openjdk&logoColor=white)
-![Min SDK](https://img.shields.io/badge/Min%20SDK-21-d946ef?style=flat-square)
+![Min SDK](https://img.shields.io/badge/Min%20SDK-26-d946ef?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-ec4899?style=flat-square)
 
 **Manage tasks, focus with Pomodoro sessions and track your progress, all in one Android app.**
@@ -23,7 +23,7 @@ Study with Bee helps students organize their work and stay consistent. Tasks, st
 
 **Problem.** Students juggle deadlines, notes and study time across several tools, which makes it hard to stay consistent.
 
-**Solution.** One simple Android app that combines a task manager, a study timer, goal tracking and notes, with reminders and achievements to keep motivation up.
+**Solution.** One simple Android app that combines a task manager, a study timer, goal tracking and notes, with achievements to keep motivation up.
 
 <div align="center">
 
@@ -41,14 +41,13 @@ Study with Bee helps students organize their work and stay consistent. Tasks, st
 
 | Feature | Description |
 |---|---|
-| Tasks | Create, edit and delete tasks with a due date and a priority (high, medium, low). Completed and pending lists, weekly calendar view, color-coded priority badges. |
-| Study timer | Sessions of 25, 45 or 60 minutes with start, pause and reset. Notification at the end of a session, automatic progress saving, total study time. |
-| Goals | Weekly goal (days), daily goal (minutes) and total study time target, with progress bars and automatic goal detection. |
+| Tasks | Create, edit and delete tasks with a due date and a priority (high, medium, low). Day strip, color-coded priority badges. |
+| Study timer | Sessions of 25, 45 or 60 minutes with start, pause and reset. Message at the end of a session, automatic progress saving, total study time. |
+| Goals | Weekly goal (7 days), daily goal (60 minutes) and next study time milestone, with progress bars. |
 | Achievements | Four badges unlocked by completed tasks or study time. |
-| Statistics | Completion rate, total study time, study streak and session history. |
-| Lecture notes | Create notes, organize them by subject, search them. |
-| Reminders | Custom task reminders, local notifications for upcoming deadlines, daily study reminders. |
-| Accounts | Registration, login and user profile. |
+| Statistics | Completion rate, total study time, study streak and progress report. |
+| Lecture notes | Write notes that save themselves, record or play lecture audio, tap the bee to dictate a note. |
+| Accounts | Demo sign-up and login screens, no real account is created. |
 
 ## Screenshots
 
@@ -88,19 +87,19 @@ Study with Bee helps students organize their work and stay consistent. Tasks, st
 1. Each screen is an **Activity** (11 in total) that handles the user interface.
 2. **TaskController** applies the task logic: create, update, delete, filter.
 3. The **Task** model holds the task data (title, due date, priority, status).
-4. Data is stored locally with **SharedPreferences** and JSON files.
-5. **CountDownTimer** runs the study sessions and **Android notifications** deliver reminders.
+4. Data is stored locally with **SharedPreferences**, tasks as JSON.
+5. **CountDownTimer** runs the study sessions.
 
 ### Tech stack
 
 | Area | Technologies |
 |---|---|
 | Language | Java |
-| Platform | Android SDK, min API 21 |
+| Platform | Android SDK, min API 26 |
 | Build | Gradle |
 | UI | Material Components, CardView, RecyclerView, ConstraintLayout, CalendarView |
-| Storage | SharedPreferences, file storage with JSON serialization |
-| Other | CountDownTimer, Android notifications |
+| Storage | SharedPreferences with JSON (Gson) |
+| Other | CountDownTimer, MediaRecorder, Android speech recognition |
 
 The code follows a simple MVC structure: `model` and `controller` packages for tasks, and one activity per screen.
 
@@ -108,9 +107,9 @@ The code follows a simple MVC structure: `model` and `controller` packages for t
 
 **Prerequisites**
 
-- Android Studio Arctic Fox (2020.3.1) or newer
-- JDK 8 or higher
-- Android SDK API 21+
+- A recent version of Android Studio
+- JDK 17 or higher (included in Android Studio)
+- Android SDK 34 (the app runs on Android 8.0, API 26, or newer)
 
 ```bash
 # Clone the repository
@@ -119,7 +118,7 @@ git clone https://github.com/tass027/study-with-bee.git
 
 1. Open the `study-with-bee` folder in Android Studio.
 2. Wait for the Gradle sync to finish.
-3. Start an emulator (API 21+) or connect a device, then click **Run**.
+3. Start an emulator (API 26+) or connect a device, then click **Run**.
 
 ## Project structure
 
@@ -148,10 +147,12 @@ study-with-bee/
 ## Design
 
 The interface is based on the Figma Community file "StudyMate mobile app design", adapted for this project.
-<!-- TO COMPLETE: add the author's name and the link to the ORIGINAL Community page (not your private copy), e.g. "by AUTHOR ([source](LINK))" -->
 
 ## Roadmap
 
+- [ ] Reminders with notifications (the screen exists, it is not linked yet)
+- [ ] Custom goals
+- [ ] Notes by subject, with search
 - [ ] Dark mode
 - [ ] Cloud synchronization with Firebase
 - [ ] Statistics with charts
@@ -173,4 +174,4 @@ Distributed under the MIT License. See the [LICENSE](LICENSE) file.
 
 ## Author
 
-**Tasnim Elmehrabi** · [GitHub](https://github.com/tass027) · [LinkedIn](https://www.linkedin.com/in/VOTRE-PROFIL)
+**Tasnim Elmehrabi** · [GitHub](https://github.com/tass027) · [LinkedIn](https://www.linkedin.com/in/tasnim-elmehrabi/)

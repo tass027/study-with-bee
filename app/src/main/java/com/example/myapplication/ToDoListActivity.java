@@ -185,7 +185,6 @@ public class ToDoListActivity extends AppCompatActivity {
                 @Override
                 public void onTaskCheckChanged(int position, boolean isChecked) {
                     TaskController.toggleTaskCompletion(position, ToDoListActivity.this);
-                    taskAdapter.notifyItemChanged(position);
                 }
             });
             rvTasks.setAdapter(taskAdapter);
@@ -353,8 +352,9 @@ public class ToDoListActivity extends AppCompatActivity {
                 updateStrikeThrough(task.isCompleted());
 
                 cbTask.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                    listener.onTaskCheckChanged(position, isChecked);
+                    task.setCompleted(isChecked); // the list shown must match what is saved
                     updateStrikeThrough(isChecked);
+                    listener.onTaskCheckChanged(position, isChecked);
                 });
 
                 itemView.setOnClickListener(v -> listener.onTaskClick(position));

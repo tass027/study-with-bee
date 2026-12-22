@@ -57,13 +57,14 @@
                 </LinearLayout>
 
                 <ImageView
+                    android:id="@+id/beeIcon"
                     android:layout_width="70dp"
                     android:layout_height="70dp"
                     android:src="@drawable/bee3"
                     android:background="@drawable/rounded_image"
                     android:scaleType="centerCrop"
                     android:clipToOutline="true"
-                    android:contentDescription="Bee icon" />
+                    android:contentDescription="Tap the bee to dictate a note" />
             </LinearLayout>
 
             <!-- Citation motivante -->
